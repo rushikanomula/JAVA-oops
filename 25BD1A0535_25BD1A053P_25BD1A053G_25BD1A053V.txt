@@ -1,0 +1,255 @@
+class Person { // Parent class
+    int id;
+    String name;
+    Person(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+class Customer extends Person { // IS-A Person, HAS-A Cart
+    String phone;
+    Cart cart;
+    Customer(int id, String name, String phone) {
+        super(id, name);
+        this.phone = phone;
+        cart = new Cart(201);
+    }
+    void add(Jewellery j, int qty) {
+        cart.add(j, qty);
+    }
+    void removeFromCart(Jewellery j) {
+        cart.remove(j);
+    }
+    void displayCustomer() {
+        System.out.println("Customer ID: " + id);
+        System.out.println("Customer Name: " + name);
+        System.out.println("Phone: " + phone);
+    }
+}
+class Brand { // HAS-A relation with Jewellery
+    int id;
+    String name;
+    Brand(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+    void displayBrand() {
+        System.out.println("Brand: " + name);
+    }
+}
+class Jewellery { // HAS-A Brand
+    int id;
+    String name;
+    double price;
+    Brand brand;
+    Jewellery(int id, String name, double price, Brand brand) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.brand = brand;
+    }
+    void display() {
+        System.out.println("Jewellery ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Price: Rs." + price);
+        brand.displayBrand();s
+    }
+}
+class Necklace extends Jewellery { // IS-A Jewellery
+    String type;
+    Necklace(int id, String name, double price, Brand brand, String type) {
+        super(id, name, price, brand);
+        this.type = type;
+    }
+    void display() {
+        super.display();
+        System.out.println("Type: Necklace");
+        System.out.println("Style: " + type);
+    }
+}
+class Earrings extends Jewellery { // IS-A Jewellery
+    String type;
+    Earrings(int id, String name, double price, Brand brand, String type) {
+        super(id, name, price, brand);
+        this.type = type;
+    }
+    void display() {
+        super.display();
+        System.out.println("Type: Earrings");
+        System.out.println("Style: " + type);
+    }
+}
+class Bracelet extends Jewellery { // IS-A Jewellery
+    String size;
+    Bracelet(int id, String name, double price, Brand brand, String size) {
+        super(id, name, price, brand);
+        this.size = size;
+    }
+    void display() {
+        super.display();
+        System.out.println("Type: Bracelet");
+        System.out.println("Size: " + size);
+    }
+}
+class CartItem { // HAS-A Jewellery
+    Jewellery jewellery;
+    int quantity;
+    CartItem(Jewellery jewellery, int quantity) {
+        this.jewellery = jewellery;
+        this.quantity = quantity;
+    }
+    double total() {
+        return jewellery.price * quantity;
+    }
+    void displayItem() {
+        System.out.println(jewellery.name + " x " + quantity + " = Rs." + total());
+    }
+}
+class Cart { // HAS-A CartItem
+    int id;
+    CartItem[] items;
+    int count = 0;
+    Cart(int id) {
+        this.id = id;
+        items = new CartItem[10];
+    }
+    void add(Jewellery j, int qty) {
+        items[count++] = new CartItem(j, qty);
+        System.out.println(j.name + " added to cart");
+    }
+    void remove(Jewellery j) {
+        for (int i = 0; i < count; i++) {
+            if (items[i].jewellery.id == j.id) {
+                for (int k = i; k < count - 1; k++)
+                    items[k] = items[k + 1];
+                count--;
+                System.out.println(j.name + " removed from cart");
+                return;
+            }
+        }
+    }
+    double getTotal() {
+        double total = 0;
+        for (int i = 0; i < count; i++)
+            total += items[i].total();
+        return total;
+    }
+    void displayCart() {
+        System.out.println(" CART ");
+        for (int i = 0; i < count; i++)
+            items[i].displayItem();
+        System.out.println("Total: Rs." + getTotal());
+    }
+}
+class Order { // HAS-A Customer and Cart
+    int orderId;
+    Customer customer;
+    Cart cart;
+    Order(int orderId, Customer customer, Cart cart) {
+        this.orderId = orderId;
+        this.customer = customer;
+        this.cart = cart;
+    }
+    void displayBill() {
+        double total = cart.getTotal();
+        double discount = 0;
+        if (total >= 3000)
+            discount = total * 0.10;
+        double gst = (total - discount) * 0.03;
+        double finalAmount = total - discount + gst;
+        System.out.println("Order ID: " + orderId);
+        System.out.println("Customer: " + customer.name);
+        for (int i = 0; i < cart.count; i++)
+            cart.items[i].displayItem();
+        System.out.println("Subtotal: Rs." + total);
+        System.out.println("Discount: Rs." + discount);
+        System.out.println("GST: Rs." + gst);
+        System.out.println("Final Amount: Rs." + finalAmount);
+    }
+}
+public class JewelleryStore {
+    public static void main(String[] args) {
+        Brand brand1 = new Brand(11, "Sukkhi");
+        Brand brand2 = new Brand(12, "Mia by Tanishq");
+        Jewellery item1 = new Necklace(111, "Rose Gold Necklace", 1800, brand1, "Casual");
+        Jewellery item2 = new Earrings(112, "Pearl Earrings", 950, brand2, "Elegant");
+        Jewellery item3 = new Bracelet(113, "Stone Bracelet", 1350, brand1, "Large");
+        System.out.println("JEWELLERY");
+        item1.display();
+        System.out.println();
+        item2.display();
+        System.out.println();
+        item3.display();
+        Customer cust1 = new Customer(601, "Rahul", "9123456780");
+        System.out.println(" CUSTOMER ");
+        cust1.displayCustomer();
+        System.out.println(" ADDING ");
+        cust1.add(item1, 1);
+        cust1.add(item2, 2);
+        cust1.add(item3, 1);
+        cust1.cart.displayCart();
+        System.out.println("REMOVING ");
+        cust1.removeFromCart(item2);
+        cust1.cart.displayCart();
+        Order order1 = new Order(2001, cust1, cust1.cart);
+        order1.displayBill();
+    }
+}
+
+
+-----------------OUTPUT---------------------------
+JEWELLERY 
+Jewellery ID: 111
+Name: Rose Gold Necklace
+Price: Rs.1800.0
+Brand: Sukkhi
+Type: Necklace
+Style: Casual
+
+Jewellery ID: 112
+Name: Pearl Earrings
+Price: Rs.950.0
+Brand: Mia by Tanishq
+Type: Earrings
+Style: Elegant
+
+Jewellery ID: 113
+Name: Stone Bracelet
+Price: Rs.1350.0
+Brand: Sukkhi
+Type: Bracelet
+Size: Large
+
+CUSTOMER 
+Customer ID: 601
+Customer Name: Rahul
+Phone: 9123456780
+
+ ADDING TO CART 
+Rose Gold Necklace added to cart
+Pearl Earrings added to cart
+Stone Bracelet added to cart
+
+ CART 
+Rose Gold Necklace x 1 = Rs.1800.0
+Pearl Earrings x 2 = Rs.1900.0
+Stone Bracelet x 1 = Rs.1350.0
+Total: Rs.5050.0
+
+ REMOVING ITEM 
+Pearl Earrings removed from cart
+
+ CART
+Rose Gold Necklace x 1 = Rs.1800.0
+Stone Bracelet x 1 = Rs.1350.0
+Total: Rs.3150.0
+
+ BILL
+Order ID: 2001
+Customer: Rahul
+Rose Gold Necklace x 1 = Rs.1800.0
+Stone Bracelet x 1 = Rs.1350.0
+Subtotal: Rs.3150.0
+Discount: Rs.315.0
+GST: Rs.85.05
+Final Amount: Rs.2920.05
