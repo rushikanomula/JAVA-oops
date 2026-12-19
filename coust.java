@@ -1,6 +1,7 @@
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 class coust{
 
@@ -8,7 +9,7 @@ class coust{
     String name;
     product[] cart;
     int ci=0;
-    ArrayList<order> orderhist;
+    ArrayList<order> orderhist=new ArrayList<order>();;
     
 
     coust(int cid, String name) {
@@ -105,9 +106,17 @@ class coust{
         x.cancel();
 
         
-        
-
     }
+    int x[]= {1,2,3,4,5};
+    int[]  xi=new int[5];
+    xi[0]=1;
+
+    try{}
+    catch(Inp)
+    
+
+
+
 
 
     
